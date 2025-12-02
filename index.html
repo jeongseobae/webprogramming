@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전북 관광 정보 포털</title>
+    
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <h1 class="logo"><a href="#" onclick="location.reload()">전북 관광 정보 포털</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showFestivalPage()">축제 정보</a></li>
+                    <li><a href="#" onclick="showFoodPage()">맛집 탐방</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 홈 섹션 (추천 명소 / 전체 / 찜한 장소 / 검색 결과) -->
+        <div id="home-section">
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-box">
+                        <h2>"가장 한국적인, 쉼이 있는 곳"</h2>
+                        <p>전라북도의 다채로운 매력에 빠져보세요!</p>
+                        <div class="search-bar">
+                            <input type="text" id="search-input" placeholder="어떤 여행 정보를 찾으시나요?">
+                            <button type="button" id="search-button">검색</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="nav-buttons">
+                        <button id="show-recom-btn" class="nav-btn active">✨ 추천 명소</button>
+                        <button id="show-all-btn" class="nav-btn">전체 보기</button>
+                        <button id="show-liked-btn" class="nav-btn">❤️ 찜한 장소</button>
+                    </div>
+
+                    <h3 id="section-title" class="section-title">#전북_베스트_추천명소</h3>
+                    <div id="card-grid" class="card-grid"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 축제 섹션 -->
+        <div id="festival-section" style="display: none;">
+            <section class="hero festival-hero">
+                <div class="container">
+                    <div class="hero-box festival-box">
+                        <h2>"전북의 사계절 축제"</h2>
+                        <p>계절마다 피어나는 즐거움을 만나보세요!</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="nav-buttons season-tabs">
+                        <button class="nav-btn active" onclick="filterFestival('spring', this)">🌸 봄</button>
+                        <button class="nav-btn" onclick="filterFestival('summer', this)">🌊 여름</button>
+                        <button class="nav-btn" onclick="filterFestival('autumn', this)">🍁 가을</button>
+                        <button class="nav-btn" onclick="filterFestival('winter', this)">❄️ 겨울</button>
+                    </div>
+                    <h3 id="festival-title" class="section-title">#설레는_봄_축제</h3>
+                    <div id="festival-grid" class="card-grid"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 맛집 섹션 -->
+        <div id="food-section" style="display: none;">
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-box food-box">
+                        <h2>"전북의 맛을 찾아서"</h2>
+                        <p>현지인이 추천하는 지역별 찐맛집 리스트</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="nav-buttons food-tabs">
+                        <button class="nav-btn active" onclick="filterFood('all', this)">전체 보기</button>
+                        <button class="nav-btn" onclick="filterFood('전주', this)">전주</button>
+                        <button class="nav-btn" onclick="filterFood('익산', this)">익산</button>
+                        <button class="nav-btn" onclick="filterFood('완주', this)">완주</button>
+                        <button class="nav-btn" onclick="filterFood('기타', this)">그 외 지역</button>
+                    </div>
+                    <h3 id="food-title" class="section-title">#전북_미식여행_시작</h3>
+                    <div id="food-grid" class="card-grid"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 상세 모달 -->
+    <div id="detail-modal" class="detail-modal">
+        <div class="container">
+            <button id="close-detail-btn" onclick="closeDetail()">
+                <i class="fa-solid fa-arrow-left"></i> 돌아가기
+            </button>
+            <div class="detail-content">
+                <div class="detail-top">
+                    <div class="detail-img-box">
+                        <img id="detail-img" src="" alt="상세 이미지">
+                    </div>
+                    <div class="detail-info-box">
+                        <h2 id="detail-name">이름</h2>
+                        <p class="detail-category">상세 정보</p>
+                        <hr class="detail-divider">
+                        <ul class="detail-list">
+                            <li><strong>주소:</strong> <span id="detail-addr"></span></li>
+                            <li><strong>운영시간:</strong> <span id="detail-time"></span></li>
+                            <li><strong>문의:</strong> <span id="detail-phone"></span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="detail-bottom">
+                    <h3>소개</h3>
+                    <p id="detail-desc"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 전북 관광 정보 포털. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
